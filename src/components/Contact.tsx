@@ -30,11 +30,14 @@ const greetings = [
 ];
 
 type FormState = {name: string; email: string; message: string};
+type SubmissionState = 'idle' | 'sending' | 'success' | 'error';
+
+const FORM_ENDPOINT = 'https://formspree.io/f/xoewyvoa';
 
 export function Contact() {
   const [form, setForm] = useState<FormState>({name: '', email: '', message: ''});
   const [touched, setTouched] = useState(false);
-  const [drafted, setDrafted] = useState(false);
+  const [submission, setSubmission] = useState<SubmissionState>('idle');
   const [copied, setCopied] = useState(false);
   const copyTimer = useRef<number | undefined>(undefined);
 
@@ -47,7 +50,7 @@ export function Contact() {
   };
 
   const setField = (key: keyof FormState) => (value: string) => {
-    setDrafted(false);
+    setSubmission('idle');
     setForm((f) => ({...f, [key]: value}));
   };
 
@@ -81,14 +84,37 @@ export function Contact() {
     copyTimer.current = window.setTimeout(() => setCopied(false), 2200);
   };
 
-  const onSubmit = (e: FormEvent<HTMLFormElement>) => {
+  const onSubmit = async (e: FormEvent<HTMLFormElement>) => {
     e.preventDefault();
     setTouched(true);
-    if (errors.name || errors.email || errors.message) return;
-    const subject = encodeURIComponent(`Hello Param, from ${form.name.trim()}`);
-    const body = encodeURIComponent(`${form.message.trim()}\n\nFrom ${form.name.trim()}\n${form.email.trim()}`);
-    window.location.href = `mailto:${profile.email}?subject=${subject}&body=${body}`;
-    setDrafted(true);
+    if (submission === 'sending' || errors.name || errors.email || errors.message) return;
+
+    setSubmission('sending');
+    try {
+      const payload = new FormData();
+      payload.append('name', form.name.trim());
+      payload.append('email', form.email.trim());
+      payload.append('message', form.message.trim());
+      payload.append('_subject', `Hello Param, from ${form.name.trim()}`);
+
+      const response = await fetch(FORM_ENDPOINT, {
+        method: 'POST',
+        headers: {Accept: 'application/json'},
+        body: payload,
+      });
+
+      if (!response.ok) {
+        setSubmission('error');
+        return;
+      }
+
+      setForm({name: '', email: '', message: ''});
+      setTouched(false);
+      setSubmission('success');
+    } catch (error) {
+      setSubmission('error');
+      if (!(error instanceof Error)) throw error;
+    }
   };
 
   return (
@@ -212,7 +238,7 @@ export function Contact() {
               <form className="contact-form ticks" onSubmit={onSubmit} noValidate>
                 <div className="form-head">
                   <h3 className="form-title">Send a message</h3>
-                  <p className="form-sub">Fill this in and I’ll get a ready-to-send draft in your mail app.</p>
+                  <p className="form-sub">Fill this in and your message will be sent directly to my inbox.</p>
                 </div>
 
                 <div className="form-row">
@@ -255,16 +281,25 @@ export function Contact() {
                 <div className="form-foot">
                   <Button
                     className="btn btn--primary"
-                    label="Draft the email"
+                    label={submission === 'sending' ? 'Sending…' : 'Send message'}
                     type="submit"
                     variant="primary"
                     size="lg"
                     icon={<Send size={16} strokeWidth={1.8} aria-hidden="true" />}
+                    isDisabled={submission === 'sending'}
                   />
-                  <p className="form-note" role="status" aria-live="polite">
-                    {drafted
-                      ? 'Your draft should be open in your mail app. If nothing happened, email paramchawla06@gmail.com directly.'
-                      : 'This opens a draft in your own mail app. Nothing is sent or stored by this page.'}
+                  <p
+                    className="form-note"
+                    role={submission === 'error' ? 'alert' : 'status'}
+                    aria-live={submission === 'error' ? 'assertive' : 'polite'}
+                  >
+                    {submission === 'sending'
+                      ? 'Sending your message…'
+                      : submission === 'success'
+                        ? 'Message sent. Thanks for getting in touch!'
+                        : submission === 'error'
+                          ? <>Couldn’t send your message. Please try again or <a href={`mailto:${profile.email}`}>email me directly</a>.</>
+                          : 'This form is handled by Formspree. I’ll reply to the email address you provide.'}
                   </p>
                 </div>
               </form>
