@@ -1,0 +1,133 @@
+/* Hallmark · shape: Full-bleed ink hero over a sand profile band, a live readout and editorial work grid, then a sand timeline and ink contact · genre: editorial · theme: Signal & Sand · job: hire · draw: manual
+ * hero: Stage, stacked Anton wordmark on columns 1 to 6 and circular portrait on 6 to 12 · nav: floating glass pill with monogram, four links and a coral pill; condenses to a floating menu pill on scroll · footer: ghost wordmark over links, clock and credits · surface: ink #0f1113 alternating with sand #f1eadb · posture: bold
+ * imagery: real portrait of Param in a circle and Hairline isometric figures on sand plates · signature: live point-cloud ridge that tilts with the pointer and sweeps coral over what it finds
+ * axes: ink-sand/coral/condensed-sans · contrast: pass · fold: pass · v2.1.0 */
+/* Hallmark · pre-emit critique: P5 H5 E4 S4 R4 V4 · weakest: nine-card work grid compacts to one column under 760px; timeline condenses to a single left rail on mobile */
+
+@font-face {
+  font-family: "Anton";
+  src: url("../assets/fonts/anton-latin.woff2") format("woff2");
+  font-weight: 400;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "Geologica";
+  src: url("../assets/fonts/geologica-latin-var.woff2") format("woff2");
+  font-weight: 200 500;
+  font-style: normal;
+  font-display: swap;
+}
+
+@font-face {
+  font-family: "JetBrains Mono";
+  src: url("../assets/fonts/jetbrains-mono-latin-var.woff2") format("woff2");
+  font-weight: 400 600;
+  font-style: normal;
+  font-display: swap;
+}
+
+:root {
+  color-scheme: dark;
+
+  /* Ink ground & cream type */
+  --ink: #0f1113;
+  --ink-2: #171a1e;
+  --ink-3: #1e2227;
+  --ink-4: #262b31;
+  --cream: #f4efe4;
+  --cream-2: #c9c2b4;
+  --muted: #8f897c;
+  --rule: rgba(244, 239, 228, 0.14);
+  --rule-2: rgba(244, 239, 228, 0.28);
+
+  /* Sand bands & graphite type */
+  --sand: #f1eadb;
+  --sand-2: #e8dfcc;
+  --sand-3: #fbf7ef;
+  --sand-4: #d9cdb8;
+  --graphite: #14171a;
+  --graphite-2: #43484d;
+  --graphite-muted: #6e6a60;
+  --g-rule: rgba(20, 23, 26, 0.15);
+  --g-rule-2: rgba(20, 23, 26, 0.32);
+
+  /* One coral signal, one brown tone for the floating menu pill */
+  --accent: #ff7a52;
+  --accent-hi: #ff9674;
+  --accent-ink: #1c0d07;
+  --accent-deep: #c24d27;
+  --brown: #6e4931;
+  --brown-hi: #855a3d;
+
+  /* Hairline figures on sand plates */
+  --hairline-plate: #f3ecdd;
+  --hairline-hi: #17191c;
+  --hairline-edge: #6c6252;
+  --hairline-mid: #a2957f;
+  --hairline-lo: #d6cbb6;
+  --hairline-stroke: 1.05;
+
+  /* Deep shadows, soft rules and the light Astryx form surface */
+  --shadow-pill-nav: 0 20px 50px rgba(8, 6, 4, 0.38), inset 0 0 0 1px rgba(20, 23, 26, 0.08);
+  --shadow-float: 0 16px 40px rgba(8, 6, 4, 0.45), inset 0 0 0 1px rgba(244, 239, 228, 0.16);
+  --shadow-portrait: 0 30px 80px rgba(8, 6, 4, 0.5);
+  --shadow-project: 0 24px 48px rgba(8, 6, 4, 0.35);
+  --shadow-form: 0 30px 80px rgba(8, 6, 4, 0.35);
+  --rule-soft: rgba(244, 239, 228, 0.11);
+  --glow-hero-accent: rgba(255, 122, 82, 0.16);
+  --glow-hero-brown: rgba(110, 73, 49, 0.28);
+  --glow-pin: 0 0 0 6px rgba(255, 122, 82, 0.18);
+  --graphite-placeholder: #7c766a;
+  --g-border: rgba(20, 23, 26, 0.24);
+  --error: #b83a18;
+  --error-muted: #f8d9cd;
+  --on-error-muted: #8f2f12;
+  --focus-ring: var(--accent);
+  --focus-ring-ink: var(--accent-deep);
+
+  --font-display: "Anton", "Impact", "Arial Narrow Bold", sans-serif;
+  --font-body: "Geologica", ui-sans-serif, system-ui, sans-serif;
+  --font-mono: "JetBrains Mono", ui-monospace, "Courier New", monospace;
+
+  --space-3xs: 2px;
+  --space-2xs: 4px;
+  --space-xs: 8px;
+  --space-sm: 12px;
+  --space-md: 16px;
+  --space-lg: 24px;
+  --space-xl: 40px;
+  --space-2xl: 64px;
+  --space-3xl: 96px;
+  --space-4xl: 144px;
+
+  --text-body: 1.0625rem;
+  --text-lead: clamp(1.06rem, 0.3vw + 1rem, 1.24rem);
+  --text-hero: clamp(4.6rem, 11.6vw, 12.6rem);
+  --text-h2: clamp(2.9rem, 7vw, 8rem);
+  --text-h2-s: clamp(2.5rem, 5vw, 5.6rem);
+  --text-title: clamp(1.45rem, 1.5vw + 0.95rem, 2.3rem);
+
+  --ease-out: cubic-bezier(0.16, 1, 0.3, 1);
+  --ease-in-out: cubic-bezier(0.65, 0, 0.35, 1);
+  --dur-short: 220ms;
+  --dur-long: 460ms;
+
+  --radius-card: 10px;
+  --radius-pill: 999px;
+  --rule-hair: 1px;
+  --shadow-card: 0 22px 48px rgba(20, 23, 26, 0.07);
+
+  --container: 1720px;
+  --gutter: clamp(20px, 3.4vw, 56px);
+  --gap-columns: clamp(12px, 1.2vw, 20px);
+  --section-pad: clamp(76px, 8vw, 144px);
+
+  --z-base: 1;
+  --z-raised: 10;
+  --z-sticky: 200;
+  --z-sticky-nav: 500;
+  --z-modal: 450;
+  --z-toast: 600;
+}
