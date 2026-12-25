@@ -32,7 +32,7 @@ const figures: Record<HairlineName, typeof Relay> = {
 type Filter = 'all' | ProjectCategory;
 
 /** Desktop, roomy and motion-friendly: the work becomes a pinned horizontal rail. */
-const RAIL_QUERY = '(min-width: 62rem) and (min-height: 40rem) and (prefers-reduced-motion: no-preference)';
+const RAIL_QUERY = '(min-width: 62rem) and (prefers-reduced-motion: no-preference)';
 
 function ProjectCard({project, reduce, rail}: {project: Project; reduce: boolean | null; rail: boolean}) {
   const Figure = figures[project.figure];
