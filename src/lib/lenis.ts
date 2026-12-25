@@ -47,6 +47,24 @@ export function initSmoothScroll() {
   };
 
   start();
+
+  // Deep links (e.g. /#experience) get reset while Lenis boots. Once fonts and layout settle,
+  // refresh Lenis' dimensions (the pinned rail grows the page after mount) and land on the target.
+  const landOnHash = () => {
+    const hash = window.location.hash;
+    if (!hash || hash === '#top') return;
+    const el = document.getElementById(hash.slice(1));
+    if (!el) return;
+    if (lenis) {
+      lenis.resize();
+      lenis.scrollTo(el, {immediate: true});
+    } else {
+      el.scrollIntoView({block: 'start'});
+    }
+  };
+  const fontsReady = 'fonts' in document ? document.fonts.ready : Promise.resolve();
+  void fontsReady.then(() => requestAnimationFrame(() => requestAnimationFrame(landOnHash)));
+
   document.addEventListener('click', onClick);
   const onChange = () => (reduce.matches ? stop() : start());
   reduce.addEventListener('change', onChange);
